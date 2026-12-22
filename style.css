@@ -15,7 +15,7 @@ dialog{width:min(560px,calc(100% - 24px));background:var(--surface);color:var(--
 
 .neon-frontier-art{background-image:url('./neon-frontier/battle.png')}
 
-/* Чудесфера: золотой свет на фоне ночного неба. */
+/* Чудосфера: золотой свет на фоне ночного неба. */
 .brand {
   color: var(--accent);
   font-family: Georgia, "Times New Roman", serif;
