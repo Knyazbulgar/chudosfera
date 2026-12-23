@@ -1,3 +1,7 @@
+if (window.location.pathname.endsWith('/videos.html') && window.location.hash === '#clips') {
+  window.location.replace('./clips.html');
+}
+
 const players = [...document.querySelectorAll('video')];
 for (const player of players) {
   player.addEventListener('play', () => {

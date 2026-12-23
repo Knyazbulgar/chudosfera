@@ -93,6 +93,11 @@
   width: fit-content;
   max-width: 100%;
 }
+.video-card .media-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 @media (max-width: 1010px) {
   .studio-sections {
     grid-template-columns: repeat(2,minmax(0,1fr));
