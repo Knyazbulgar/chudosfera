@@ -8,18 +8,36 @@
   align-items: center;
   position: relative;
   overflow: hidden;
-  background-color: #030713;
-  background-image:
-    linear-gradient(90deg,#030713 0%,#030713bd 22%,transparent 51%),
-    url("./chudosfera-hero.jpg");
-  background-position: center, right center;
-  background-size: cover, auto 115%;
-  background-repeat: no-repeat;
+  background: #030713;
   border-bottom: 1px solid #6a4c2c60;
 }
 .studio-hero .wrap {
   position: relative;
   padding-block: 75px 86px;
+  --orb: min(41vw, 510px);
+}
+.studio-hero .wrap::before, .studio-hero .wrap::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  width: var(--orb);
+  right: 2%;
+  top: 48%;
+  transform: translateY(-50%);
+  aspect-ratio: 1;
+}
+.studio-hero .wrap::before {
+  border-radius: 50%;
+  box-shadow: 0 0 6vw #6448d56b, 0 0 13vw #372a895c;
+}
+.studio-hero .wrap::after {
+  background: url('./chudosfera-galaxy.webp') 49% 45.4% / 208% auto no-repeat;
+  border-radius: 50%;
+  box-shadow: 0 0 14px #baa4ff75;
+}
+@media(min-width:721px) {
+  .studio-hero .studio-intro {max-width:min(430px,48%)}
+
 }
 .studio-hero .kicker {
   color: #e9bf80;
@@ -117,16 +135,17 @@
   .studio-hero {
     display: flex;
     align-items: flex-end;
-    min-height: 570px;
-    background-image:
-      linear-gradient(180deg,transparent 0%,transparent 40%,#030713 67%,#030713 100%),
-      url("./chudosfera-hero.jpg");
-    background-size: 100% 100%, auto 385px;
-    background-position: center, right top;
+    min-height: 0;
   }
   .studio-hero .wrap {
+    --orb: min(73vw, 345px);
     text-align: center;
-    padding-block: 36px 48px;
+    padding-block: calc(var(--orb) + 72px) 42px;
+  }
+  .studio-hero .wrap::before, .studio-hero .wrap::after {
+    top: 34px;
+    right: 50%;
+    transform: translateX(50%);
   }
   .studio-hero h1 {
     font-size: clamp(2.9rem, 9vw, 4.6rem);
@@ -149,10 +168,7 @@
   .studio-bar nav {
     gap: 5px 10px;
   }
-  .studio-hero {
-    min-height: 535px;
-    background-size: 100% 100%, auto 340px;
-  }
+
   .studio-hero h1 {
     font-size: 2.6rem;
   }
